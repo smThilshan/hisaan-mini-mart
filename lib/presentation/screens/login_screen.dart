@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mini_mart/config/spacing/app_spacing.dart';
 import 'package:mini_mart/core/router/app_router.dart';
 import 'package:mini_mart/core/validation/validators.dart';
-import 'package:mini_mart/presentation/screens/product_list_screen.dart';
+import 'package:mini_mart/presentation/widgets/app_button.dart';
+import 'package:mini_mart/presentation/widgets/app_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -22,54 +24,54 @@ class _LoginScreenState extends State<LoginScreen> {
         Validators.validatePassword(_passwordController.text) == null;
   }
 
-  void _login() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() => _isLoading = true);
-      await Future.delayed(Duration(seconds: 1)); // Simulate login
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isLoading = true);
+
+    await Future.delayed(const Duration(seconds: 1));
+
+    if (mounted) {
       context.go(AppRouter.products);
     }
   }
 
   @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Login')),
+      appBar: AppBar(title: const Text('Login')),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
           onChanged: () => setState(() {}),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextFormField(
+              AppTextField(
                 controller: _emailController,
-                decoration: InputDecoration(
-                  labelText: 'Email',
-                  border: OutlineInputBorder(),
-                ),
-                // validator: Validators.validateEmail,
+                label: 'Email',
+                validator: Validators.validateEmail,
               ),
-              SizedBox(height: 16),
-              TextFormField(
+              const SizedBox(height: AppSpacing.md),
+              AppTextField(
                 controller: _passwordController,
+                label: 'Password',
                 obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(),
-                ),
-                // validator: Validators.validatePassword,
+                validator: Validators.validatePassword,
               ),
-              SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: _isValid && !_isLoading ? _login : null,
-                  child: _isLoading
-                      ? CircularProgressIndicator(color: Colors.white)
-                      : Text('Login'),
-                ),
+              const SizedBox(height: AppSpacing.lg),
+              AppButton(
+                text: 'Login',
+                isLoading: _isLoading,
+                onPressed: _isValid && !_isLoading ? _login : null,
               ),
             ],
           ),

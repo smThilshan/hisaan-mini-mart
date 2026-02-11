@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mini_mart/config/spacing/app_spacing.dart';
 import 'package:mini_mart/core/router/app_router.dart';
 import 'package:mini_mart/presentation/providers/product_provider.dart';
+import 'package:mini_mart/presentation/widgets/cart_badge.dart';
+import 'package:mini_mart/presentation/widgets/error_widget.dart';
+import 'package:mini_mart/presentation/widgets/loading_widget.dart';
+import 'package:mini_mart/presentation/widgets/product_card.dart';
+import 'package:mini_mart/presentation/widgets/product_search_field.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 
 class ProductListScreen extends StatefulWidget {
-  const ProductListScreen({Key? key}) : super(key: key);
+  const ProductListScreen({super.key});
 
   @override
   State<ProductListScreen> createState() => _ProductListScreenState();
@@ -21,137 +27,51 @@ class _ProductListScreenState extends State<ProductListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<ProductsProvider>();
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('Products'),
+        title: const Text('Products'),
         actions: [
           IconButton(
-            icon: Stack(
-              children: [
-                Icon(Icons.shopping_cart),
-                Consumer<CartProvider>(
-                  builder: (_, cart, __) => cart.itemCount > 0
-                      ? Positioned(
-                          right: 0,
-                          child: Container(
-                            padding: EdgeInsets.all(2),
-                            decoration: BoxDecoration(
-                              color: Colors.red,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            constraints: BoxConstraints(
-                              minWidth: 16,
-                              minHeight: 16,
-                            ),
-                            child: Text(
-                              '${cart.itemCount}',
-                              style: TextStyle(
-                                fontSize: 10,
-                                color: Colors.white,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        )
-                      : SizedBox(),
-                ),
-              ],
-            ),
+            icon: const CartBadge(),
             onPressed: () => context.go(AppRouter.cart),
           ),
         ],
       ),
       body: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.all(8),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search products...',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-              ),
-              onChanged: (value) =>
-                  context.read<ProductsProvider>().searchProducts(value),
-            ),
-          ),
+          ProductSearchField(onChanged: provider.searchProducts),
           Expanded(
-            child: Consumer<ProductsProvider>(
-              builder: (context, provider, _) {
+            child: Builder(
+              builder: (_) {
                 if (provider.isLoading) {
-                  return Center(child: CircularProgressIndicator());
+                  return const LoadingWidget();
                 }
 
                 if (provider.error.isNotEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('Error: ${provider.error}'),
-                        ElevatedButton(
-                          onPressed: () => provider.fetchProducts(),
-                          child: Text('Retry'),
-                        ),
-                      ],
-                    ),
+                  return ErrorView(
+                    message: provider.error,
+                    onRetry: provider.fetchProducts,
                   );
                 }
 
                 return GridView.builder(
-                  padding: EdgeInsets.all(8),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     childAspectRatio: 0.7,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
+                    crossAxisSpacing: AppSpacing.sm,
+                    mainAxisSpacing: AppSpacing.sm,
                   ),
                   itemCount: provider.products.length,
                   itemBuilder: (context, index) {
                     final product = provider.products[index];
-                    return GestureDetector(
-                      onTap: () => context.push(
-                        AppRouter.productDetail,
-                        extra: product, // Pass product as extra
-                      ),
-                      child: Card(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Image.network(
-                                product.image,
-                                fit: BoxFit.contain,
-                                width: double.infinity,
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    product.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    '\$${product.price.toStringAsFixed(2)}',
-                                    style: TextStyle(
-                                      color: Colors.green,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+
+                    return ProductCard(
+                      product: product,
+                      onTap: () =>
+                          context.push(AppRouter.productDetail, extra: product),
                     );
                   },
                 );

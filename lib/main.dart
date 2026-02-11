@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mini_mart/config/theme/app_theme.dart';
 import 'package:mini_mart/core/router/app_router.dart';
 import 'package:mini_mart/data/datasources/product_datasource.dart';
 import 'package:mini_mart/domain/repositories/product_repository_impl.dart';
@@ -26,16 +27,19 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp.router(
         title: 'Mini Mart Shop App',
+        theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
-            ),
-          ),
-        ),
+        // theme: ThemeData(
+        //   primarySwatch: Colors.blue,
+        //   elevatedButtonTheme: ElevatedButtonThemeData(
+        //     style: ElevatedButton.styleFrom(
+        //       backgroundColor: Colors.blue,
+        //       foregroundColor: Colors.white,
+        //     ),
+        //   ),
+        // ),
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.light, // can switch to system if needed
         routerConfig: AppRouter.router, // GoRouter
       ),
     );
