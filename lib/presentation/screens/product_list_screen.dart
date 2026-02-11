@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mini_mart/core/router/app_router.dart';
 import 'package:mini_mart/presentation/providers/product_provider.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
@@ -55,10 +57,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 ),
               ],
             ),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => CartScreen()),
-            ),
+            onPressed: () => context.go(AppRouter.cart),
           ),
         ],
       ),
@@ -110,11 +109,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   itemBuilder: (context, index) {
                     final product = provider.products[index];
                     return GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ProductDetailScreen(product: product),
-                        ),
+                      onTap: () => context.push(
+                        AppRouter.productDetail,
+                        extra: product, // Pass product as extra
                       ),
                       child: Card(
                         child: Column(

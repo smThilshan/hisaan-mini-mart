@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mini_mart/core/router/app_router.dart';
 import 'package:mini_mart/presentation/screens/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,10 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 2), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => LoginScreen()),
-      );
+      context.go(AppRouter.login);
     });
   }
 

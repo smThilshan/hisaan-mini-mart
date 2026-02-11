@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mini_mart/core/validators.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mini_mart/core/router/app_router.dart';
+import 'package:mini_mart/core/validation/validators.dart';
 import 'package:mini_mart/presentation/screens/product_list_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -24,10 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
       await Future.delayed(Duration(seconds: 1)); // Simulate login
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => ProductListScreen()),
-      );
+      context.go(AppRouter.products);
     }
   }
 
