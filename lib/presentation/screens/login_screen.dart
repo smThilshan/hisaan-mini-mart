@@ -46,34 +46,74 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          onChanged: () => setState(() {}),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AppTextField(
-                controller: _emailController,
-                label: 'Email',
-                validator: Validators.validateEmail,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
-                controller: _passwordController,
-                label: 'Password',
-                obscureText: true,
-                validator: Validators.validatePassword,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              AppButton(
-                text: 'Login',
-                isLoading: _isLoading,
-                onPressed: _isValid && !_isLoading ? _login : null,
-              ),
-            ],
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            onChanged: () => setState(() {}),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Logo or Icon
+                const Icon(Icons.shopping_cart, size: 80, color: Colors.indigo),
+                const SizedBox(height: AppSpacing.lg),
+
+                // Welcome Text
+                const Text(
+                  'Welcome Back!',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                const Text(
+                  'Login to continue to Mini Mart',
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+
+                // Email field with icon
+                AppTextField(
+                  controller: _emailController,
+                  label: 'Email',
+                  prefixIcon: const Icon(Icons.email),
+                  validator: Validators.validateEmail,
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Password field with icon
+                AppTextField(
+                  controller: _passwordController,
+                  label: 'Password',
+                  obscureText: true,
+                  prefixIcon: const Icon(Icons.lock),
+                  validator: Validators.validatePassword,
+                ),
+                const SizedBox(height: AppSpacing.lg),
+
+                // Login Button
+                AppButton(
+                  text: 'Login',
+                  isLoading: _isLoading,
+                  onPressed: _isValid && !_isLoading ? _login : null,
+                ),
+
+                const SizedBox(height: AppSpacing.md),
+
+                // Optional: Signup link
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('Don\'t have an account?'),
+                    TextButton(
+                      onPressed: () {
+                        // Navigate to signup page if you have one
+                      },
+                      child: const Text('Sign Up'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

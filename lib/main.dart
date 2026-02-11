@@ -29,15 +29,6 @@ class MyApp extends StatelessWidget {
         title: 'Mini Mart Shop App',
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
-        // theme: ThemeData(
-        //   primarySwatch: Colors.blue,
-        //   elevatedButtonTheme: ElevatedButtonThemeData(
-        //     style: ElevatedButton.styleFrom(
-        //       backgroundColor: Colors.blue,
-        //       foregroundColor: Colors.white,
-        //     ),
-        //   ),
-        // ),
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.light, // can switch to system if needed
         routerConfig: AppRouter.router, // GoRouter

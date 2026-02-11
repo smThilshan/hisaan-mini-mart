@@ -9,7 +9,6 @@ import 'package:mini_mart/presentation/widgets/loading_widget.dart';
 import 'package:mini_mart/presentation/widgets/product_card.dart';
 import 'package:mini_mart/presentation/widgets/product_search_field.dart';
 import 'package:provider/provider.dart';
-import '../providers/cart_provider.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});

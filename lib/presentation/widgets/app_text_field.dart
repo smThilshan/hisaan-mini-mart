@@ -4,6 +4,7 @@ class AppTextField extends StatelessWidget {
   final TextEditingController controller;
   final String label;
   final bool obscureText;
+  final Widget? prefixIcon;
   final String? Function(String?)? validator;
 
   const AppTextField({
@@ -11,6 +12,7 @@ class AppTextField extends StatelessWidget {
     required this.controller,
     required this.label,
     this.obscureText = false,
+    this.prefixIcon,
     this.validator,
   }) : super(key: key);
 
@@ -23,6 +25,7 @@ class AppTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         border: const OutlineInputBorder(),
+        prefixIcon: prefixIcon,
       ),
     );
   }
