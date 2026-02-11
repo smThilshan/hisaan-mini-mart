@@ -13,6 +13,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Access cart state from provider
     final cart = context.watch<CartProvider>();
 
     return Scaffold(
